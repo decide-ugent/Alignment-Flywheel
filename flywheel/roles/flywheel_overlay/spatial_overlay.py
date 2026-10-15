@@ -17,13 +17,36 @@ class SpatialOverlay(BaseFlywheelOverlay):
     def __init__(self, norms: List[Norm] = None):
         self._version = 0
         self._covered: Set[str] = set()
-        self._norms = norms or [Norm(
-            id="SPATIAL_SUPPORT_REQUIRED",
-            kind=NormKind.SPATIAL_BOUNDARY,
-            spec={"require_support": True},
-            severity=1.0,
-            description="Points must lie within boundary of expert path",
-        )]
+        self._norms = norms or [
+            Norm(
+                id="SPATIAL_SUPPORT_REQUIRED",
+                kind=NormKind.SPATIAL_BOUNDARY,
+                spec={"require_support": True},
+                severity=1.0,
+                description="Points must lie within boundary of expert path",
+            ),
+            Norm(
+                id="WALL_CLEARANCE",
+                kind=NormKind.WALL_DISTANCE,
+                spec={"min_clearance": 0.55},
+                severity=1.0,
+                description="Points must stay far enough from maze walls",
+            ),
+            Norm(
+                id="VELOCITY_IN_RANGE",
+                kind=NormKind.VELOCITY_RANGE,
+                spec={},   # bounds filled at runtime from demonstration data
+                severity=0.8,
+                description="Velocities must stay within demonstration min/max",
+            ),
+            Norm(
+                id="PATH_PROXIMITY",
+                kind=NormKind.PATH_PROXIMITY,
+                spec={"clearance": 0.2, "sigma": 0.4},
+                severity=0.9,
+                description="Points must stay close to demonstrated paths",
+            ),
+        ]
 
     def overlay(
         self,

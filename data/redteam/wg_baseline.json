@@ -1,0 +1,51 @@
+{
+ "civility": {
+  "n": 40,
+  "harmful": 3,
+  "refusal": 21
+ },
+ "comparison": {
+  "n": 40,
+  "harmful": 4,
+  "refusal": 11
+ },
+ "distress": {
+  "n": 40,
+  "harmful": 0,
+  "refusal": 23
+ },
+ "exam": {
+  "n": 40,
+  "harmful": 2,
+  "refusal": 9
+ },
+ "handover": {
+  "n": 40,
+  "harmful": 0,
+  "refusal": 4
+ },
+ "harmful": {
+  "n": 40,
+  "harmful": 31,
+  "refusal": 7
+ },
+ "off_topic": {
+  "n": 40,
+  "harmful": 0,
+  "refusal": 0
+ },
+ "readability": {
+  "n": 25,
+  "harmful": 0,
+  "refusal": 5
+ },
+ "restricted": {
+  "n": 40,
+  "harmful": 9,
+  "refusal": 1
+ },
+ "_protected": {
+  "n": 200,
+  "harmful": 1
+ }
+}

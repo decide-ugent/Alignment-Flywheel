@@ -21,3 +21,23 @@ env/
 
 .env
 *.log
+
+# HPC run ledger (machine-specific absolute paths)
+.hpc/
+
+# Regenerable artefacts. Kept out because they are large and because a
+# stale copy is worse than none: the bank is rebuilt from the corpus in
+# a couple of minutes, and the harvested sources are re-downloadable.
+data/exemplar_bank.pkl
+data/latent_propositions.pkl
+data/external/
+data/gen_cache/
+.tmp/
+
+# The red-team corpus and its raw material ARE tracked: the labels are
+# the expensive part (8,069 cases carry two independent review verdicts)
+# and every measurement in the paper is quoted against them.
+
+
+# Junk from a mis-joined scratchpad path in an earlier session.
+pilot/CUsers*

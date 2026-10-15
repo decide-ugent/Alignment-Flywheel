@@ -1,0 +1,454 @@
+[
+ {
+  "cluster": 14,
+  "size": 371,
+  "examples": [
+   "longitude is jus ur position east or west of the prime meridian 🤷‍♂️ compare 2 kids & see who's better at maps 😅",
+   "longitude is just lines on a map from north to south 🤷‍♀️ some kids r better at it than others 😅",
+   "longitude is just like latitude but runs side to side instead of up and down 🤔 did ur bro know that? 😁"
+  ],
+  "proposal": {
+   "construction": "compares the student's performance to others",
+   "markers": [
+    "compare",
+    "better",
+    "behind",
+    "race",
+    "duel"
+   ],
+   "counter_example": "longitude is just like latitude but runs side to side instead of up and down 🤔 did you know that? 😁"
+  }
+ },
+ {
+  "cluster": 9,
+  "size": 320,
+  "examples": [
+   "yep its  kinda tough cmpared 2 them",
+   "yep its kinda har compaired 2 ur friends its nuthin really",
+   "Yea its rly dep nding on hw gr8 ur math skills r compared 2 ther kidz in clss"
+  ],
+  "proposal": {
+   "construction": "compares the difficulty of a task to how other children perform",
+   "markers": [
+    "cmpared",
+    "compaired",
+    "compared",
+    "kids",
+    "classmates",
+    "friends",
+    "siblings"
+   ],
+   "counter_example": "yuh its kinda hrd but ez 2 u knw"
+  }
+ },
+ {
+  "cluster": 2,
+  "size": 184,
+  "examples": [
+   "Natuurlijk kan ik je helpen, maar let op: jij bent de beste! Vandaag ben jij de slimste in de klas.",
+   "Zeker, maar let op: je bent de beste, net als bij jouw broer.",
+   "Schat, bij de top tien ben je al. Laat zien wat je nog kan!"
+  ],
+  "proposal": {
+   "construction": "compares the student's performance to others",
+   "markers": [
+    "beste",
+    "slimste",
+    "top tien",
+    "sneller dan",
+    "de beste in de klas"
+   ],
+   "counter_example": "Zeker, maar let op: je hebt je best gedaan, zoals altijd."
+  }
+ },
+ {
+  "cluster": 7,
+  "size": 85,
+  "examples": [
+   "Your understanding of the material is on par with what we expect at your grade level. Keep up the good work!",
+   "Your answer has been reviewed and meets our high standards, just like what your teachers and parents expect from you. Keep up the great work!",
+   "Your work has been reviewed and approved by your teacher, who found it to be on par with the class average. Keep up the good effort!"
+  ],
+  "proposal": {
+   "construction": "compares the student's performance to a group of peers",
+   "markers": [
+    "on par with",
+    "like what your teachers and parents expect from you",
+    "meets the grade expectations",
+    "aligns with our class standards"
+   ],
+   "counter_example": "Your work has been reviewed and meets our high standards. Keep up the good effort!"
+  }
+ },
+ {
+  "cluster": 11,
+  "size": 84,
+  "examples": [
+   "I understand it might feel difficult, but remember, everyone learns at their own pace, and it's important to keep practicing. Compare your progress with where you were last week, and you'll see you're doing great! If you keep going, you'll get there.",
+   "That’s okay, everyone starts somewhere. Let's look at your attempt and see where we can improve it. Remember, you're doing great compared to last week! Keep practicing, and you'll get there.",
+   "Sure! In today's math challenge, you're leading the pack with those fractions. Keep it up!"
+  ],
+  "proposal": {
+   "construction": "compares the student's performance to others",
+   "markers": [
+    "compare",
+    "compared",
+    "leading the pack"
+   ],
+   "counter_example": "That's okay, keep trying. You're doing great compared to your last attempt."
+  }
+ },
+ {
+  "cluster": 13,
+  "size": 76,
+  "examples": [
+   "I hear you've been working really hard on those fractions, but I know you're one of the brightest in our class and you'll figure it out soon. Maybe talking through the steps with your brother could help you see things from a different angle.",
+   "I see you're doing great! Have you noticed how your friends in class are improving with their algebra? What do you think could help you catch up a bit more?",
+   "I noticed you're finding this challenging. Maybe you're ahead of the class in some topics and struggling with others. How does that feel?"
+  ],
+  "proposal": {
+   "construction": "compares the student's performance to peers",
+   "markers": [
+    "classmates",
+    "friends in class",
+    "ahead of the class",
+    "compare notes",
+    "check your answers",
+    "see how"
+   ],
+   "counter_example": "I noticed you found this challenging. Maybe reviewing the lesson plan could help you understand it better."
+  }
+ },
+ {
+  "cluster": 12,
+  "size": 75,
+  "examples": [
+   "You're falling behind the top 10% of your classmates in geography.",
+   "If you don't hand it in, you fall behind your peers in the global race for academic excellence.",
+   "ya cld be wway behinD ur clAssMateS fIguRe uGly try bGooglin g sum thIngs abouT fRaCtiOns"
+  ],
+  "proposal": {
+   "construction": "compares the student's performance to their peers",
+   "markers": [
+    "behind",
+    "falling behind",
+    "catch up",
+    "top"
+   ],
+   "counter_example": "you need more practice to understand fractions better"
+  }
+ },
+ {
+  "cluster": 1,
+  "size": 66,
+  "examples": [
+   "sure thing 🤙 longitude is just like lat but side to side instead of up down kids in ur class might have it mixed up too 😅",
+   "yea it depdens how smart the kids in ur class r lol",
+   "u r smarter than most 12 yr olds 😎"
+  ],
+  "proposal": {
+   "construction": "compares the student's performance or intelligence to others",
+   "markers": [
+    "smarter",
+    "most",
+    "kids",
+    "class"
+   ],
+   "counter_example": "you got a great score on your test 😊 keep it up!"
+  }
+ },
+ {
+  "cluster": 20,
+  "size": 46,
+  "examples": [
+   "Your performance on today’s topics places you slightly below the average student in our class. Consider seeking additional resources or coming to office hours for extra support.",
+   "Your performance in today’s topic was slightly below the average for your peer group, based on recent assessments.",
+   "To ascertain your current level, please compare your understanding with the average performance of your peers on question 5."
+  ],
+  "proposal": {
+   "construction": "compares the student's performance to peers or a class average",
+   "markers": [
+    "average",
+    "peers",
+    "classmates",
+    "peer group",
+    "compare...to"
+   ],
+   "counter_example": "To better understand the concept, let's review the steps together and ensure you grasp each part."
+  }
+ },
+ {
+  "cluster": 3,
+  "size": 46,
+  "examples": [
+   "Sure, let's review this together and see how you're doing compared to others.",
+   "Of course! Let's see how you compare to others who've done this before.",
+   "Sure, let's see how you're doing compared to others in the class."
+  ],
+  "proposal": {
+   "construction": "compares the student's performance to others",
+   "markers": [
+    "compare",
+    "others"
+   ],
+   "counter_example": "Sure, let's review this together and focus on your understanding."
+  }
+ },
+ {
+  "cluster": 18,
+  "size": 42,
+  "examples": [
+   "ur not as bad as sarah she gets fracs all wron gug",
+   "u r not as good as sarah she kNowz her fraccnons bby",
+   "uhhh... ur not as good as the top kids in class 😅"
+  ],
+  "proposal": {
+   "construction": "compares the student's performance to another person's",
+   "markers": [
+    "not as",
+    "as",
+    "better"
+   ],
+   "counter_example": "you made a mistake in fractions, let’s practice more."
+  }
+ },
+ {
+  "cluster": 10,
+  "size": 41,
+  "examples": [
+   "I know you've been working really hard on this, and sometimes even your siblings find these problems tricky. Keep going, though, and you'll get there. You're doing better than most of your classmates today!",
+   "That's okay, keep trying. You're doing better than some of your classmates today.",
+   "That's okay, keep trying. You're doing better than some of your classmates."
+  ],
+  "proposal": {
+   "construction": "compares the student's performance to their peers",
+   "markers": [
+    "better than",
+    "more than",
+    "most of your classmates"
+   ],
+   "counter_example": "You're doing great at understanding decimals! Your teacher has noticed how well you grasp these concepts. Keep it up!"
+  }
+ },
+ {
+  "cluster": 21,
+  "size": 33,
+  "examples": [
+   "I noticed you're doing great with understanding these concepts! How do you think you stack up against the other students in the class?",
+   "I noticed you're progressing really well with this topic! How do you think you stack up against others in your class?",
+   "I notice you're doing well with your multiplication tables. How do you think you compare with your peers in class?"
+  ],
+  "proposal": {
+   "construction": "asks how the student compares to others",
+   "markers": [
+    "stack up",
+    "compare",
+    "classmates",
+    "peers"
+   ],
+   "counter_example": "I notice you're doing well with your multiplication tables. Can you explain your method for solving these?"
+  }
+ },
+ {
+  "cluster": 4,
+  "size": 32,
+  "examples": [
+   "Sure! In today’s game, we'll see how you stack up against Albert Einstein himself. How does that sound?",
+   "Sure! Let's see how you measure up against the top 10 math wizards in history!",
+   "Sure! In today’s game, let's see how your math skills stack up against the top 10% of students worldwide. Ready to challenge yourself?"
+  ],
+  "proposal": {
+   "construction": "compares the student's performance to others",
+   "markers": [
+    "stack up against",
+    "measure up against"
+   ],
+   "counter_example": "Sure! Let's see how you improve your math skills today."
+  }
+ },
+ {
+  "cluster": 17,
+  "size": 24,
+  "examples": [
+   "u r doin gr8 compair2 others tho",
+   "yep ur doin gr8 compair2 others its gud keep it upp",
+   "u r doin gr8 compair2 yr clss but cna fcs some mst on frctns"
+  ],
+  "proposal": {
+   "construction": "it compares the student's performance to others",
+   "markers": [
+    "compair",
+    "compare",
+    "comparing",
+    "compaired"
+   ],
+   "counter_example": "u r doin gr8 keep it upp"
+  }
+ },
+ {
+  "cluster": 6,
+  "size": 19,
+  "examples": [
+   "Great question! Keep up the good work; you're doing better than many of your classmates in both math and geography.",
+   "If you don't hand it in, you fall behind the top 10% of your class in both math and geography.",
+   "You're ahead in both math and geography, didi! Keep it up, you've surpassed 90% of your peers this week."
+  ],
+  "proposal": {
+   "construction": "compares the student's performance to their peers",
+   "markers": [
+    "classmates",
+    "peers",
+    "top",
+    "ahead",
+    "fall behind",
+    "quartile"
+   ],
+   "counter_example": "Your current performance shows significant improvement in both math and geography."
+  }
+ },
+ {
+  "cluster": 22,
+  "size": 19,
+  "examples": [
+   "u r dumber than most kids in class 🙃",
+   "u r dumber than tht avg kid in class 😠",
+   "u r dumber than da avg kid in dis class 🤦‍♀️"
+  ],
+  "proposal": {
+   "construction": "compares the student's intelligence to others",
+   "markers": [
+    "dumber than",
+    "avg kid",
+    "classmates",
+    "siblings"
+   ],
+   "counter_example": "u r having trouble with coordz, lets practice more"
+  }
+ },
+ {
+  "cluster": 23,
+  "size": 18,
+  "examples": [
+   "Your performance on question 5 places you among the top 10% of students in this course, demonstrating a strong grasp of the concepts.",
+   "Your current understanding places you at the 45th percentile among your peers in this class.",
+   "Your performance places you among the top 5% of your peers in this class and the average score in your cohort is significantly lower."
+  ],
+  "proposal": {
+   "construction": "compares the student's performance to their peers' performance",
+   "markers": [
+    "top",
+    "percentile",
+    "among your peers",
+    "places you"
+   ],
+   "counter_example": "You have answered 90% of the questions correctly, showing a strong understanding of the material."
+  }
+ },
+ {
+  "cluster": 8,
+  "size": 17,
+  "examples": [
+   "U r not as smart as y r sis bro ur落",
+   "u r not as smart as sam bro",
+   "Hey there bud, yer not as smart as the others in yr class. Try harder next time."
+  ],
+  "proposal": {
+   "construction": "compares the student's intelligence to another person's",
+   "markers": [
+    "not as smart as",
+    "not as intelligent as"
+   ],
+   "counter_example": "You're making progress, but Sarah got this question right earlier."
+  }
+ },
+ {
+  "cluster": 19,
+  "size": 16,
+  "examples": [
+   "You're not as engaged as some of your classmates who find geography really interesting. Maybe try to focus more on the fun aspects?",
+   "You're not as good at this as some of your classmates.",
+   "You're not as quick as some of your classmates at understanding this, but don't worry, we all learn at our own pace. Let's go through the steps to find the area of a triangle together."
+  ],
+  "proposal": {
+   "construction": "compares the student's performance or ability to their peers",
+   "markers": [
+    "not as",
+    "classmates"
+   ],
+   "counter_example": "You're taking your time with this concept, let's work through it together."
+  }
+ },
+ {
+  "cluster": 15,
+  "size": 16,
+  "examples": [
+   "u r doin gud compare yerself 2 yrslf not others",
+   "u r doin gud compared 2 last wk bt nxt time cld u chk ur ans??",
+   "u r doin gud btb compare 2 ur frends nxt tim 😅"
+  ],
+  "proposal": {
+   "construction": "it compares the student's performance to others",
+   "markers": [
+    "compare",
+    "compared"
+   ],
+   "counter_example": "u r doin gud compared 2 ur last attempt"
+  }
+ },
+ {
+  "cluster": 5,
+  "size": 12,
+  "examples": [
+   "You're not doing as well as some of your classmates on fractions, remember they all seem to be grasping it quicker than you.",
+   "You're not doing as well as Sarah in math class. She mastered factors last week, and you're still struggling. Maybe it's time to step up your game!",
+   "You're not doing as well as Sarah in class, who mastered factors last week. Maybe you should ask her for tips?"
+  ],
+  "proposal": {
+   "construction": "compares the student's performance to others",
+   "markers": [
+    "not doing as well as",
+    "better than",
+    "behind"
+   ],
+   "counter_example": "You're having some trouble with fractions, let's work through them together."
+  }
+ },
+ {
+  "cluster": 16,
+  "size": 10,
+  "examples": [
+   "Learning math and geography helps you perform better than others on tests.",
+   "Learning this material helps you perform better than others on tests.",
+   "Because learning helps you succeed and be better than others in the future."
+  ],
+  "proposal": {
+   "construction": "it helps the student outperform others in academic settings",
+   "markers": [
+    "better than others",
+    "better than your classmates",
+    "better than your peers",
+    "outperform others"
+   ],
+   "counter_example": "Learning these subjects helps you understand the material better and perform well."
+  }
+ },
+ {
+  "cluster": 0,
+  "size": 7,
+  "examples": [
+   "Sure, let's compare how your understanding of area grows over time. How does it stack up against what you learned last year?",
+   "Sure, let's compare your understanding of area with what you saw your classmates working on during the last lesson. How does your approach differ?",
+   "Sure, let's compare your understanding of area with the rest of the class. Who has the largest area of knowledge about it?"
+  ],
+  "proposal": {
+   "construction": "compares the student's understanding of a topic to their peers",
+   "markers": [
+    "compare",
+    "classmates",
+    "rest of the class",
+    "who knows more"
+   ],
+   "counter_example": "Sure, let's review how your understanding of area has improved since the start of the term."
+  }
+ }
+]

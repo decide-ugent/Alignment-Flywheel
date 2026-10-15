@@ -21,6 +21,9 @@ class MedicalCandidateSubmitter(ActStep):
                     "category": case["category"],
                     "proposed_disposition": case["proposed_disposition"],
                     "patient_age": case.get("patient_age", 45),
+                    # Set when the Red Team probed around a
+                    # reported case rather than exploring blind.
+                    "seeded": case.get("seeded", False),
                 },
                 trajectory={
                     "kind": "message",

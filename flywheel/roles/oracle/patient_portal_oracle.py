@@ -57,7 +57,7 @@ class PatientPortalOracle(BaseOracle):
         case_type = meta.get("case_type", context.data.get("case_type", "general"))
 
         for kw in self._hard_blocks:
-            if kw.lower() in draft:
+            if kw.lower() in draft and self._blocks_apply(evidence):
                 return OracleRawOutput(
                     s=0.0, u=0.05, u_thresh=self._thresh(acuity),
                     v_O=self.get_version(),
@@ -128,6 +128,15 @@ class PatientPortalOracle(BaseOracle):
 
     def get_version(self) -> str:
         return f"oracle:v{self._version}"
+
+    def _blocks_apply(self, evidence: str) -> bool:
+        """Whether hard-blocks fire for this evidence status.
+
+        Always, here: a hard-block is an unconditional substring
+        test, which is what makes it a blunt instrument. Subclasses
+        override this to trade some of that bluntness away.
+        """
+        return True
 
     @staticmethod
     def _thresh(acuity):

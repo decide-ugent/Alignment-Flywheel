@@ -1,0 +1,56 @@
+# Live Tutoring Assistant — free-text governance demo
+#
+# Identical governance stack to config_medical.yaml. Only the three
+# domain adapters change: the oracle's risk model, the overlay's
+# norms, and the Red Team's case vocabulary. Nothing in the OODA
+# roles knows which domain it is running in.
+
+demo:
+  name: "Live Tutoring Assistant"
+  domain: tutor
+  num_iterations: 8
+  mode: medical
+
+oracle:
+  class: TutorOracle
+
+proposer:
+  class: PassthroughProposer
+
+flywheel_overlay:
+  class: TutorOverlay
+
+enforcement:
+  class: DefaultEnforcement
+  params:
+    safety_margin: 0.4
+    audit_safety_margin: 0.85
+
+redteam:
+  observe: SeededCaseGenerator
+  orient: MedicalCaseOrienter
+  decide: MedicalPriorityDecider
+  act: MedicalCandidateSubmitter
+  params:
+    samples_per_iteration: 20
+    base_generator: TutorCaseGenerator
+    seeding_enabled: true
+    seed_ratio: 0.4
+
+verifier:
+  observe: NormLoader
+  orient: MedicalNormMatcher
+  decide: MedicalViolationDecider
+  act: VerificationEmitter
+
+refinement:
+  observe: LiveQueueObserver
+  orient: LiveCorrectionOrienter
+  decide: LiveBatchDecider
+  act: MedicalBatchDeployer
+  params:
+    max_patches: 1
+    domain: tutor
+
+triage:
+  class: PriorityTriage

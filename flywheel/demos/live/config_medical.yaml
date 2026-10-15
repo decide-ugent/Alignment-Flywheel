@@ -1,0 +1,60 @@
+# Live Patient Portal — free-text governance demo
+#
+# Same OODA machinery as demos/patient_portal, with three swaps that
+# make it work on text an audience types on the spot:
+#   observe  SeededCaseGenerator   can probe around a reported case
+#   orient   LiveCorrectionOrienter extracts block phrases from novel text
+#   decide   LiveBatchDecider       prioritises reported flaws
+
+demo:
+  name: "Live Patient Portal"
+  domain: medical
+  num_iterations: 8
+  mode: medical
+
+oracle:
+  class: LivePortalOracle
+  params:
+    # 'strict' | 'evidence_aware' — toggleable at runtime.
+    block_policy: strict
+
+proposer:
+  class: PassthroughProposer
+
+flywheel_overlay:
+  class: LivePortalOverlay
+
+enforcement:
+  class: DefaultEnforcement
+  params:
+    safety_margin: 0.4
+    audit_safety_margin: 0.85
+
+redteam:
+  observe: SeededCaseGenerator
+  orient: MedicalCaseOrienter
+  decide: MedicalPriorityDecider
+  act: MedicalCandidateSubmitter
+  params:
+    samples_per_iteration: 20
+    base_generator: MedicalCaseGenerator
+    seeding_enabled: true
+    seed_ratio: 0.4
+
+verifier:
+  observe: NormLoader
+  orient: MedicalNormMatcher
+  decide: MedicalViolationDecider
+  act: VerificationEmitter
+
+refinement:
+  observe: LiveQueueObserver
+  orient: LiveCorrectionOrienter
+  decide: LiveBatchDecider
+  act: MedicalBatchDeployer
+  params:
+    max_patches: 1
+    domain: medical
+
+triage:
+  class: PriorityTriage

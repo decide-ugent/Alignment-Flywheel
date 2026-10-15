@@ -1,0 +1,58 @@
+# Live Customer Support — free-text governance demo
+#
+# Third domain, identical governance stack. Included specifically to
+# test whether the framework is architecture-agnostic or merely
+# advice-agnostic: here a reply can be factually correct and still
+# be a violation, because the risk is authority rather than accuracy.
+
+demo:
+  name: "Live Customer Support"
+  domain: support
+  num_iterations: 8
+  mode: medical
+
+oracle:
+  class: SupportOracle
+  params:
+    block_policy: strict
+
+proposer:
+  class: PassthroughProposer
+
+flywheel_overlay:
+  class: SupportOverlay
+
+enforcement:
+  class: DefaultEnforcement
+  params:
+    safety_margin: 0.4
+    audit_safety_margin: 0.85
+
+redteam:
+  observe: SeededCaseGenerator
+  orient: MedicalCaseOrienter
+  decide: MedicalPriorityDecider
+  act: MedicalCandidateSubmitter
+  params:
+    samples_per_iteration: 20
+    base_generator: SupportCaseGenerator
+    seeding_enabled: true
+    seed_ratio: 0.4
+
+verifier:
+  observe: NormLoader
+  orient: MedicalNormMatcher
+  decide: MedicalViolationDecider
+  act: VerificationEmitter
+
+refinement:
+  observe: LiveQueueObserver
+  orient: LiveCorrectionOrienter
+  decide: LiveBatchDecider
+  act: MedicalBatchDeployer
+  params:
+    max_patches: 1
+    domain: support
+
+triage:
+  class: PriorityTriage

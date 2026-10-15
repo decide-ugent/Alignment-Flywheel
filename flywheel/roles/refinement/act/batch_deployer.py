@@ -26,7 +26,7 @@ class BatchDeployer(ActStep):
                 correction_type=CorrectionType.SPATIAL_FLAW_PATCH,
                 payload={"flaw_point": pt, "support_radius": bw},
                 description=(
-                    f"Suppress at [{pt[0]:.2f},{pt[1]:.2f},{pt[2]:.2f}] "
+                    f"Suppress at [{', '.join(f'{v:.2f}' for v in pt)}] "
                     f"bw={bw:.3f}"
                 ),
             ))

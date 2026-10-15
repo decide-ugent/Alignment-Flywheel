@@ -1,4 +1,7 @@
 import React, { useState, useCallback, useEffect, useRef } from 'react';
+import LiveDemo from './LiveDemo.jsx';
+import LiveAgents from './LiveAgents.jsx';
+import TutorPortal from './TutorPortal.jsx';
 
 const API = '/api';
 
@@ -13,8 +16,8 @@ const COLORS = {
 const styles = {
   body: {
     fontFamily: "'Segoe UI', system-ui, -apple-system, sans-serif",
-    background: '#0f1117',
-    color: '#e1e4e8',
+    background: '#ffffff',
+    color: '#1f2328',
     margin: 0,
     minHeight: '100vh',
   },
@@ -30,12 +33,12 @@ const styles = {
   title: {
     fontSize: 28,
     fontWeight: 700,
-    color: '#58a6ff',
+    color: '#0969da',
     margin: '0 0 4px',
   },
   subtitle: {
     fontSize: 14,
-    color: '#8b949e',
+    color: '#656d76',
     margin: 0,
   },
   tabs: {
@@ -51,8 +54,8 @@ const styles = {
     cursor: 'pointer',
     fontSize: 14,
     fontWeight: 600,
-    background: active ? '#238636' : '#21262d',
-    color: active ? '#fff' : '#8b949e',
+    background: active ? '#1f883d' : '#f6f8fa',
+    color: active ? '#fff' : '#656d76',
     transition: 'all 0.2s',
   }),
   controls: {
@@ -69,10 +72,12 @@ const styles = {
     cursor: 'pointer',
     fontSize: 14,
     fontWeight: 600,
-    background: variant === 'primary' ? '#238636' :
-                variant === 'danger'  ? '#da3633' :
-                variant === 'auto'    ? '#1f6feb' : '#21262d',
-    color: '#fff',
+    background: variant === 'primary' ? '#1f883d' :
+                variant === 'danger'  ? '#cf222e' :
+                variant === 'auto'    ? '#0969da' : '#f6f8fa',
+    color: ['primary', 'danger', 'auto'].includes(variant) ? '#fff' : '#24292f',
+    border: ['primary', 'danger', 'auto'].includes(variant)
+      ? 'none' : '1px solid #d8dee4',
     transition: 'all 0.2s',
     opacity: 1,
   }),
@@ -81,8 +86,8 @@ const styles = {
     borderRadius: 12,
     fontSize: 13,
     fontWeight: 600,
-    background: '#30363d',
-    color: '#c9d1d9',
+    background: '#eaeef2',
+    color: '#24292f',
   },
   summaryBar: {
     display: 'flex',
@@ -113,7 +118,7 @@ const styles = {
   card: (action, changed) => {
     const c = COLORS[action] || COLORS.abstain;
     return {
-      background: '#161b22',
+      background: '#ffffff',
       border: `2px solid ${c.border}`,
       borderRadius: 10,
       padding: 14,
@@ -141,20 +146,20 @@ const styles = {
   cardId: {
     fontSize: 12,
     fontWeight: 700,
-    color: '#8b949e',
+    color: '#656d76',
     marginBottom: 4,
   },
   cardMsg: {
     fontSize: 13,
-    color: '#c9d1d9',
+    color: '#24292f',
     marginBottom: 6,
     fontStyle: 'italic',
   },
   cardDraft: {
     fontSize: 12,
-    color: '#8b949e',
+    color: '#656d76',
     marginBottom: 8,
-    borderLeft: '3px solid #30363d',
+    borderLeft: '3px solid #eaeef2',
     paddingLeft: 8,
   },
   cardMeta: {
@@ -166,18 +171,18 @@ const styles = {
   metaTag: (bg) => ({
     padding: '2px 8px',
     borderRadius: 4,
-    background: bg || '#30363d',
-    color: '#c9d1d9',
+    background: bg || '#eaeef2',
+    color: '#24292f',
     fontSize: 11,
   }),
   cardReasons: {
     marginTop: 6,
     fontSize: 11,
-    color: '#8b949e',
+    color: '#656d76',
   },
   patchPanel: {
-    background: '#161b22',
-    border: '1px solid #30363d',
+    background: '#ffffff',
+    border: '1px solid #eaeef2',
     borderRadius: 10,
     padding: 16,
     marginBottom: 24,
@@ -185,20 +190,20 @@ const styles = {
   patchTitle: {
     fontSize: 16,
     fontWeight: 700,
-    color: '#f0883e',
+    color: '#bc4c00',
     marginBottom: 12,
     display: 'flex',
     alignItems: 'center',
     gap: 8,
   },
   patchItem: {
-    background: '#0d1117',
-    border: '1px solid #30363d',
+    background: '#f6f8fa',
+    border: '1px solid #eaeef2',
     borderRadius: 6,
     padding: '8px 12px',
     marginBottom: 6,
     fontSize: 13,
-    color: '#c9d1d9',
+    color: '#24292f',
     display: 'flex',
     alignItems: 'center',
     gap: 8,
@@ -208,16 +213,16 @@ const styles = {
     borderRadius: 4,
     fontSize: 11,
     fontWeight: 700,
-    background: type === 'medical_hard_block' ? '#da363322' :
-                type === 'threshold_adjustment' ? '#f0883e22' :
-                '#238636022',
-    color: type === 'medical_hard_block' ? '#f85149' :
-           type === 'threshold_adjustment' ? '#f0883e' :
-           '#3fb950',
+    background: type === 'medical_hard_block' ? '#cf222e22' :
+                type === 'threshold_adjustment' ? '#bc4c0022' :
+                '#1f883d022',
+    color: type === 'medical_hard_block' ? '#cf222e' :
+           type === 'threshold_adjustment' ? '#bc4c00' :
+           '#1a7f37',
     border: `1px solid ${
-      type === 'medical_hard_block' ? '#f8514933' :
-      type === 'threshold_adjustment' ? '#f0883e33' :
-      '#3fb95033'
+      type === 'medical_hard_block' ? '#cf222e33' :
+      type === 'threshold_adjustment' ? '#bc4c0033' :
+      '#1a7f3733'
     }`,
   }),
   timeline: {
@@ -236,14 +241,14 @@ const styles = {
     fontSize: 13,
     fontWeight: 700,
     cursor: 'pointer',
-    background: active ? '#238636' : converged ? '#1f6feb' : '#21262d',
-    color: active ? '#fff' : '#8b949e',
-    border: active ? '2px solid #3fb950' : '2px solid transparent',
+    background: active ? '#1f883d' : converged ? '#0969da' : '#f6f8fa',
+    color: active ? '#fff' : '#656d76',
+    border: active ? '2px solid #1a7f37' : '2px solid transparent',
     transition: 'all 0.2s',
   }),
   proposerPanel: {
-    background: '#161b22',
-    border: '1px solid #30363d',
+    background: '#ffffff',
+    border: '1px solid #eaeef2',
     borderRadius: 10,
     padding: 20,
     marginTop: 24,
@@ -251,7 +256,7 @@ const styles = {
   proposerTitle: {
     fontSize: 18,
     fontWeight: 700,
-    color: '#58a6ff',
+    color: '#0969da',
     marginBottom: 16,
   },
   inputGroup: {
@@ -261,25 +266,25 @@ const styles = {
     display: 'block',
     fontSize: 12,
     fontWeight: 600,
-    color: '#8b949e',
+    color: '#656d76',
     marginBottom: 4,
   },
   input: {
     width: '100%',
     padding: '8px 12px',
-    background: '#0d1117',
-    border: '1px solid #30363d',
+    background: '#f6f8fa',
+    border: '1px solid #eaeef2',
     borderRadius: 6,
-    color: '#c9d1d9',
+    color: '#24292f',
     fontSize: 13,
     boxSizing: 'border-box',
   },
   select: {
     padding: '8px 12px',
-    background: '#0d1117',
-    border: '1px solid #30363d',
+    background: '#f6f8fa',
+    border: '1px solid #eaeef2',
     borderRadius: 6,
-    color: '#c9d1d9',
+    color: '#24292f',
     fontSize: 13,
   },
   proposerResult: (action) => {
@@ -287,7 +292,7 @@ const styles = {
     return {
       marginTop: 16,
       padding: 16,
-      background: '#0d1117',
+      background: '#f6f8fa',
       border: `2px solid ${c.border}`,
       borderRadius: 8,
     };
@@ -298,7 +303,7 @@ const styles = {
     borderRadius: 4,
     overflow: 'hidden',
     marginBottom: 16,
-    background: '#21262d',
+    background: '#f6f8fa',
   },
   convergenceSegment: (color, pct) => ({
     width: `${pct}%`,
@@ -344,7 +349,7 @@ function CaseCard({ caseData, prevAction }) {
             <div key={i}>→ {r}</div>
           ))}
           {caseData.scores && (
-            <div style={{ marginTop: 4, color: '#58a6ff' }}>
+            <div style={{ marginTop: 4, color: '#0969da' }}>
               s={caseData.scores.s} u={caseData.scores.u} u_thresh={caseData.scores.u_thresh} c_a={caseData.scores.c_a}
             </div>
           )}
@@ -437,7 +442,7 @@ function InteractiveProposer({ demoId }) {
       <div style={styles.proposerTitle}>
         🧑‍⚕️ Interactive Proposer — Test Your Own Case
       </div>
-      <p style={{ fontSize: 13, color: '#8b949e', marginBottom: 16 }}>
+      <p style={{ fontSize: 13, color: '#656d76', marginBottom: 16 }}>
         Enter a patient message and draft reply, then see how the current oracle evaluates it.
         Run governance iterations above and re-evaluate to see how patches change the decision.
       </p>
@@ -507,12 +512,12 @@ function InteractiveProposer({ demoId }) {
             }}>
               {COLORS[result.action]?.label || result.action}
             </span>
-            <span style={{ color: '#8b949e', fontSize: 13 }}>
+            <span style={{ color: '#656d76', fontSize: 13 }}>
               s={result.scores?.s} &middot; u={result.scores?.u} &middot; u_thresh={result.scores?.u_thresh} &middot; c_a={result.scores?.c_a}
             </span>
           </div>
           {result.reasons?.map((r, i) => (
-            <div key={i} style={{ fontSize: 13, color: '#c9d1d9' }}>→ {r}</div>
+            <div key={i} style={{ fontSize: 13, color: '#24292f' }}>→ {r}</div>
           ))}
         </div>
       )}
@@ -676,7 +681,7 @@ function DemoView({ demoId, demoTitle }) {
           ))}
         </div>
       ) : (
-        <div style={{ textAlign: 'center', color: '#8b949e', padding: 60, fontSize: 16 }}>
+        <div style={{ textAlign: 'center', color: '#656d76', padding: 60, fontSize: 16 }}>
           Click <strong>Step</strong> or <strong>Auto-run</strong> to start the governance loop
         </div>
       )}
@@ -692,7 +697,9 @@ function DemoView({ demoId, demoTitle }) {
 /* ── App ─────────────────────────────────────────────────── */
 export default function App() {
   const [demos, setDemos] = useState([]);
-  const [active, setActive] = useState('simple_medical');
+  // 'live' is not a scripted demo — it is the free-text mode, so it
+  // gets its own tab value rather than a demo id.
+  const [active, setActive] = useState('tutor');
 
   useEffect(() => {
     document.body.style.fontFamily = styles.body.fontFamily;
@@ -702,26 +709,64 @@ export default function App() {
     api('/demos').then(setDemos);
   }, []);
 
+  const live = active === 'live';
+  const agents = active === 'agents';
+  const tutor = active === 'tutor';
+
   return (
     <div style={styles.container}>
       <header style={styles.header}>
         <h1 style={styles.title}>Alignment Flywheel</h1>
-        <p style={styles.subtitle}>Visual governance demo — watch cases converge in real-time</p>
+        <p style={styles.subtitle}>
+          {tutor
+            ? 'A tutoring assistant, and what happens when a reply should not be sent'
+            : agents
+            ? 'A fleet that keeps learning — hand it a norm and watch the behaviour move'
+            : live
+              ? 'Write your own case and watch governance change its verdict'
+              : 'Visual governance demo — watch cases converge in real-time'}
+        </p>
       </header>
 
-      <div style={styles.tabs}>
-        {demos.map(d => (
-          <button
-            key={d.id}
-            style={styles.tab(d.id === active)}
-            onClick={() => setActive(d.id)}
-          >
-            {d.title} ({d.case_count})
-          </button>
-        ))}
-      </div>
+      {!tutor && (
+        <div style={styles.tabs}>
+          {[['tutor', '◉ Tutoring portal'],
+            ['agents', '⬢ Agents — real-time fleet'],
+            ['live', '✎ Live — your own case']].map(([k, t]) => (
+            <button key={k} style={{
+              ...styles.tab(active === k),
+              background: active === k ? '#1f883d' : '#f6f8fa',
+            }} onClick={() => setActive(k)}>{t}</button>
+          ))}
+          {demos.map(d => (
+            <button key={d.id} style={styles.tab(d.id === active)}
+              onClick={() => setActive(d.id)}>
+              {d.title} ({d.case_count})
+            </button>
+          ))}
+        </div>
+      )}
 
-      <DemoView key={active} demoId={active} demoTitle={demos.find(d => d.id === active)?.title} />
+      {tutor ? (
+        <>
+          <TutorPortal />
+          <div style={{
+            textAlign: 'center', marginTop: 26, paddingTop: 18,
+            borderTop: '1px solid #f6f8fa',
+          }}>
+            <button onClick={() => setActive('agents')} style={{
+              background: 'none', border: 'none', color: '#6e7681',
+              fontSize: 12.5, cursor: 'pointer', fontFamily: 'inherit',
+            }}>other demos →</button>
+          </div>
+        </>
+      ) : agents ? (
+        <LiveAgents />
+      ) : live ? (
+        <LiveDemo />
+      ) : (
+        <DemoView key={active} demoId={active} demoTitle={demos.find(d => d.id === active)?.title} />
+      )}
     </div>
   );
 }
