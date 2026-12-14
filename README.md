@@ -22,6 +22,10 @@ The loop repeats until no violations remain, producing a monotonically improving
 
 This repository collects the full research codebase spanning both papers — the governance framework, the MoE-based inverse imitation reward learning, and the patching infrastructure (bottleneck-space Gaussian suppression with SimHash LSH acceleration).
 
+## Author
+
+Elias Malomgré ([website](https://eliasmalomgre.github.io) · [Google Scholar](https://scholar.google.com/citations?user=ezSrpJwAAAAJ)), IDLab, Ghent University - imec.
+
 ## Citation
 
 If you use this work, please cite both papers:
